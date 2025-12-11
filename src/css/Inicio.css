@@ -70,12 +70,6 @@
 
 /* --- BREAK --- */
 
-@media (max-width: 1024px) {
-    .hero-content {
-        width: 85%;
-    }
-}
-
 @media (max-width: 768px) {
     .hero-content {
         width: 95%;
@@ -86,8 +80,39 @@
         text-align: center;
     }
 
+    /* 1. CAMBIO EN LA TARJETA PADRE */
     .hero-card {
-        height: 18rem;
+        /* Quitamos la altura fija para que crezca según el texto */
+        height: auto; 
         width: 95%;
+        /* Le damos un color de fondo sólido porque ya no habrá imagen */
+        background-color: rgb(20, 20, 20); 
+        /* Opcional: un borde sutil si el fondo de la web es oscuro */
+        border: 1px solid #ffd700; 
+    }
+
+    /* 2. OCULTAR LA IMAGEN */
+    .hero-img {
+        display: none;
+    }
+
+    /* 3. REACOMODAR EL TEXTO */
+    .hero-card-title {
+        /* Ya no debe flotar sobre nada, sino ocupar su espacio natural */
+        position: relative; 
+        background-color: transparent; /* Ya tiene color el padre */
+        width: 100%;
+        padding: 1.5rem;
+    }
+
+    /* Ajustes opcionales para lectura */
+    .hero-card-title > h2 {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+    }
+
+    .hero-card-title > p {
+        font-size: 1rem;
+        text-align: justify; /* O left, para facilitar la lectura en móvil */
     }
 }
